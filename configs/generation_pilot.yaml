@@ -1,0 +1,47 @@
+run:
+  mode: pilot
+  seed: 42
+  artifact_root: artifacts
+  state_db: runs/generation/pilot_v1/state.sqlite
+
+solvers:
+  primary:
+    backend: highs
+    timeout_seconds: 30
+  secondary:
+    backend: cbc
+    timeout_seconds: 30
+  tolerances:
+    absolute: 1.0e-6
+    relative: 1.0e-6
+    integrality: 1.0e-6
+
+generation:
+  families: [production, transportation, assignment, blending, knapsack,
+             network_flow, workforce, facility_location]
+  difficulty_quota: {easy: 0.5, medium: 0.5, hard: 0.0}
+  views_per_instance: 2
+  max_schema_repairs: 2
+  max_semantic_repairs: 2
+  require_dual_solver: true
+  require_roundtrip: true
+
+mutations:
+  parameter_operators: [relax_capacity_rhs, tighten_capacity_rhs,
+                        rescale_objective, scale_constraint_units,
+                        perturb_objective_coefficients, permute_objective_coefficients,
+                        shift_objective_constant, rescale_variable_units]
+  structural_operators: [integerize_variable, add_activation_link,
+                         add_redundant_lower_bound, add_total_continuous_capacity,
+                         add_binary_cardinality_limit, add_minimum_binary_selection]
+  negative_operators: [flip_objective_sense, flip_constraint_sense,
+                       replace_constraint_rhs, relax_discrete_domain,
+                       flip_objective_term_sign, replace_constraint_coefficient,
+                       omit_constraint, omit_lower_bound,
+                       replace_objective_constant, swap_objective_coefficients]
+
+curation:
+  require_complete_license: true
+  require_explicit_lineage: true
+  max_constraint_violation: 1.0e-6
+  max_integrality_violation: 1.0e-6
