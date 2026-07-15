@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openor-synth"
+version = "0.1.0"
+description = "Solver-guided, auditable LP/MILP data synthesis."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.8,<3",
+  "PyYAML>=6.0,<7",
+  "pulp>=3.0,<4",
+]
+
+[project.optional-dependencies]
+highs = ["highspy>=1.7"]
+dev = ["pytest>=8", "ruff>=0.9", "highspy>=1.7"]
+
+[tool.setuptools.packages.find]
+include = ["openor_synth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["artifacts", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]

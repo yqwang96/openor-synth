@@ -1,0 +1,20 @@
+name: Bug report
+description: Report incorrect behavior in OpenOR-Synth.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Include the observed behavior and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Include commands, configuration, and minimal IR or record data. Remove secrets.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment
+      placeholder: OS, Python version, solver versions
